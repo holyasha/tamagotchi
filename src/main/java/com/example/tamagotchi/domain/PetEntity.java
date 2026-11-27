@@ -56,4 +56,8 @@ public class PetEntity {
     public PetStatus getStatus() { return status; }
     public long getVersion() { return version; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
+    public void feed() {
+        this.hunger = Math.max(0, this.hunger - 20);
+        this.happiness = Math.min(100, this.happiness + 5);
+    }
 }

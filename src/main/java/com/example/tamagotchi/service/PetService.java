@@ -47,6 +47,14 @@ public class PetService {
         return toResponse(pet);
     }
 
+    @Transactional
+    public PetResponse feed(UUID id) {
+        PetEntity pet = petRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Питомец не найден"));
+        pet.feed();
+        return toResponse(pet);
+    }
+
     private PetResponse toResponse(PetEntity pet) {
         return new PetResponse(pet.getId(), pet.getName(), pet.getSpecies(), pet.getHunger(),
                 pet.getHappiness(), pet.getHealth(), pet.getStatus());

@@ -31,14 +31,14 @@ public class HttpClientConfig {
     @Bean
     RestClient recommendationRestClient(RestClient.Builder builder,
             OAuth2AuthorizedClientManager manager,
-            @Value("${app.recommendation.base-url}") String baseUrl) {
-        var httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(500)).build();
+            com.example.tamagotchi.config.RecommendationSettings settings) {
+        var httpClient = HttpClient.newBuilder().connectTimeout(settings.connectTimeout()).build();
         var factory = new JdkClientHttpRequestFactory(httpClient);
-        factory.setReadTimeout(Duration.ofSeconds(2));
+        factory.setReadTimeout(settings.readTimeout());
         var oauth = new OAuth2ClientHttpRequestInterceptor(manager);
         oauth.setPrincipalResolver(new RequestAttributePrincipalResolver());
 
-        return builder.baseUrl(baseUrl).requestFactory(factory)
+        return builder.baseUrl(settings.baseUrl()).requestFactory(factory)
                 .requestInterceptor((request, body, execution) -> {
                     String requestId = MDC.get("requestId");
                     if (requestId != null) {

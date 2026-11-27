@@ -38,6 +38,17 @@ services:
       timeout: 3s
       retries: 20
 
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    ports:
+      - "127.0.0.1:8666:8666"
+      - "127.0.0.1:8474:8474"
+    volumes:
+      - ./infra/toxiproxy/proxies.json:/etc/toxiproxy/proxies.json:ro
+    command: ["-host=0.0.0.0", "-config=/etc/toxiproxy/proxies.json"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.132.0
     command: ["--config=/etc/otelcol/config.yaml"]

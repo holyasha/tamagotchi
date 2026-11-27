@@ -22,6 +22,13 @@
   <label>Вид <input name="species" value="Кот" required></label>
   <button type="submit">Создать</button>
 </form>
+<section>
+  <h3>Покормить питомца (проверка идемпотентности)</h3>
+  <label>ID питомца <input id="feed-pet-id" placeholder="UUID питомца" size="38"></label>
+  <button id="feed">Покормить</button>
+  <button id="feed-repeat" disabled>Повторить с тем же ключом</button>
+  <p>Повторная отправка использует тот же ключ и не применяет кормление второй раз.</p>
+</section>
 <pre id="output">После входа нажмите одну из кнопок.</pre>
 <script>
   const output = document.getElementById('output');
@@ -33,18 +40,56 @@
     const response = await fetch(button.dataset.url, {credentials:'same-origin'});
     await show(response);
   }));
-  document.getElementById('pet-form').addEventListener('submit', async event => {
-    event.preventDefault();
+  let lastFeed = null;
+  async function feedPet(reuseKey) {
+    const petId = document.getElementById('feed-pet-id').value.trim();
+    if (!petId) { output.textContent = 'Укажите UUID питомца'; return; }
+    if (!reuseKey || !lastFeed || lastFeed.petId !== petId) lastFeed = {petId, key:crypto.randomUUID()};
     const csrfResponse = await fetch('/bff/csrf', {credentials:'same-origin'});
     const csrf = await csrfResponse.json();
-    const form = new FormData(event.currentTarget);
-    const response = await fetch('/api/pets', {
+    const response = await fetch(`/api/pets/${encodeURIComponent(petId)}/actions/feed`, {
       method:'POST', credentials:'same-origin',
-      headers:{'Content-Type':'application/json', [csrf.headerName]:csrf.token},
-      body:JSON.stringify({name:form.get('name'), species:form.get('species')})
+      headers:{[csrf.headerName]:csrf.token, 'Idempotency-Key':lastFeed.key}
     });
+    document.getElementById('feed-repeat').disabled = false;
     await show(response);
-  });
+  }
+  document.getElementById('feed').addEventListener('click', () => feedPet(false));
+  document.getElementById('feed-repeat').addEventListener('click', () => feedPet(true));
+  
+document.getElementById('pet-form').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  // Сохраняем ссылку на форму до первого await
+  const formElement = event.currentTarget;
+  const form = new FormData(formElement);
+
+  try {
+    const csrfResponse = await fetch('/bff/csrf', {
+      credentials: 'same-origin'
+    });
+
+    const csrf = await csrfResponse.json();
+
+    const response = await fetch('/api/pets', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        [csrf.headerName]: csrf.token
+      },
+      body: JSON.stringify({
+        name: form.get('name'),
+        species: form.get('species')
+      })
+    });
+
+    await show(response);
+  } catch (error) {
+    output.textContent = 'Ошибка создания питомца: ' + error.message;
+  }
+});
+
 </script>
 </body>
 </html>
