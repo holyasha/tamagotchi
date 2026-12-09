@@ -1,0 +1,78 @@
+asyncapi: 3.0.0
+info:
+  title: События проекта Тамагочи
+  version: 1.0.0
+defaultContentType: application/json
+servers:
+  localRabbit:
+    host: localhost:25672
+    protocol: amqp
+channels:
+  petCreated:
+    address: pet.created.v1
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: tamagotchi.events.v1
+          type: topic
+          durable: true
+        bindingVersion: '0.3.0'
+    messages:
+      created:
+        $ref: '#/components/messages/PetCreated'
+  auditQueue:
+    address: tamagotchi.audit.v1
+    bindings:
+      amqp:
+        is: queue
+        queue:
+          name: tamagotchi.audit.v1
+          durable: true
+        bindingVersion: '0.3.0'
+    messages:
+      created:
+        $ref: '#/components/messages/PetCreated'
+operations:
+  publishPetCreated:
+    action: send
+    channel:
+      $ref: '#/channels/petCreated'
+  auditPetCreated:
+    action: receive
+    channel:
+      $ref: '#/channels/auditQueue'
+components:
+  messages:
+    PetCreated:
+      name: pet.created.v1
+      correlationId:
+        location: $message.payload#/eventId
+      payload:
+        type: object
+        required: [eventId, eventType, occurredAt, data]
+        properties:
+          eventId:
+            type: string
+            format: uuid
+          eventType:
+            type: string
+            const: pet.created.v1
+          occurredAt:
+            type: string
+            format: date-time
+          data:
+            type: object
+            required: [petId, name, species]
+            properties:
+              petId:
+                type: string
+                format: uuid
+              name:
+                type: string
+                minLength: 1
+                maxLength: 80
+              species:
+                type: string
+                minLength: 1
+                maxLength: 80

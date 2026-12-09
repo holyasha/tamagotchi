@@ -15,9 +15,11 @@ import java.util.UUID;
 @Service
 public class PetService {
     private final PetRepository petRepository;
+    private final PetCreatedEvents events;
 
-    public PetService(PetRepository petRepository) {
+    public PetService(PetRepository petRepository, PetCreatedEvents events) {
         this.petRepository = petRepository;
+        this.events = events;
     }
 
     @Transactional
@@ -26,13 +28,15 @@ public class PetService {
         if (petRepository.existsByName(normalizedName)) {
             throw new ApiException(HttpStatus.CONFLICT, "Питомец с таким именем уже существует");
         }
+        PetEntity pet;
         try {
-            PetEntity pet = petRepository.saveAndFlush(
+            pet = petRepository.saveAndFlush(
                     new PetEntity(UUID.randomUUID(), normalizedName, request.species().trim()));
-            return toResponse(pet);
         } catch (DataIntegrityViolationException exception) {
             throw new ApiException(HttpStatus.CONFLICT, "Питомец с таким именем уже существует");
         }
+        events.append(pet);
+        return toResponse(pet);
     }
 
     @Transactional(readOnly = true)

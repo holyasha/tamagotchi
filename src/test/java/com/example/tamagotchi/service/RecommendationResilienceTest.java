@@ -213,6 +213,7 @@ class RecommendationResilienceTest {
             RecommendationRetry.class, RecommendationProtection.class})
     static class TestConfig {
         @Bean PetRepository petRepository() { return mock(PetRepository.class); }
+        @Bean PetCreatedEvents petCreatedEvents() { return mock(PetCreatedEvents.class); }
         @Bean JwtDecoder jwtDecoder() { return mock(JwtDecoder.class); }
         @Bean Downstream downstream() throws IOException { return new Downstream(); }
         @Bean PrometheusMeterRegistry meterRegistry() { return new PrometheusMeterRegistry(PrometheusConfig.DEFAULT); }

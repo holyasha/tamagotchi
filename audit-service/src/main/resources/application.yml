@@ -1,0 +1,40 @@
+server:
+  port: ${AUDIT_PORT:29081}
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: tamagotchi-audit-service
+  datasource:
+    url: ${AUDIT_DB_URL:jdbc:postgresql://127.0.0.1:${AUDIT_DB_PORT:25433}/audit}
+    username: ${AUDIT_DB_USER:audit}
+    password: ${AUDIT_DB_PASSWORD:audit-dev-only}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:25672}
+    username: ${RABBITMQ_USER:course}
+    password: ${RABBITMQ_PASSWORD:course-dev-only}
+    connection-timeout: 1s
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 10
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-retries: 2
+          initial-interval: 250ms
+          multiplier: 2
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db,rabbit
