@@ -88,7 +88,7 @@ services:
     image: prom/prometheus:v3.5.0
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--enable-feature=exemplar-storage"]
     ports:
-      - "127.0.0.1:9090:9090"
+      - "127.0.0.1:${PROMETHEUS_HOST_PORT:-19090}:9090"
     volumes:
       - ./infra/prometheus:/etc/prometheus:ro
       - tamagotchi-prometheus-data:/prometheus

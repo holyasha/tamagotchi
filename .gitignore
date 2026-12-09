@@ -33,6 +33,9 @@ build/
 .vscode/
 
 examples/*
+!/examples/09/
+/examples/09/*
+!/examples/09/TAMAGOTCHI.md
 
 # Local application logs
 runtime-logs/

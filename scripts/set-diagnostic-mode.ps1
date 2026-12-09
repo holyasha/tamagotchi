@@ -1,7 +1,7 @@
 param(
     [ValidateSet('NORMAL','SLOW','FAIL')][string]$Mode = 'NORMAL',
     [ValidateRange(1,120)][int]$Seconds = 90,
-    [string]$ServiceUrl = 'http://localhost:8083',
+    [string]$ServiceUrl = 'http://localhost:28083',
     [string]$Issuer = 'http://localhost:8085/realms/tamagotchi'
 )
 $ErrorActionPreference = 'Stop'

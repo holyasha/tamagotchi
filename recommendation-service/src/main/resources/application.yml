@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:8083}
+  port: ${SERVER_PORT:28083}
 
 spring:
   application:
@@ -13,7 +13,7 @@ spring:
 
 management:
   server:
-    port: ${MANAGEMENT_PORT:9083}
+    port: ${MANAGEMENT_PORT:29083}
     address: ${MANAGEMENT_ADDRESS:127.0.0.1}
   metrics:
     distribution:

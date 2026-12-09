@@ -19,7 +19,7 @@
 3. Запустить три приложения в отдельных терминалах: корень `./mvnw spring-boot:run`; каталог `recommendation-service` — `../mvnw spring-boot:run`; каталог `gateway-service` — `../mvnw spring-boot:run`.
 4. Перед экспериментами убедиться, что прокси в NORMAL: `./scripts/set-network-fault.ps1 -Mode NORMAL`.
 
-В `compose.yaml` добавлен Toxiproxy: локальный порт 8666 принимает запросы pet-service и пересылает их на 8083. API управления доступно только на localhost:8474.
+В `compose.yaml` добавлен Toxiproxy: локальный порт 8666 принимает запросы pet-service и пересылает их на 28083. API управления доступно только на localhost:8474.
 
 ## Проверка сетевых сбоев
 Откройте существующую сессию в интерфейсе, выберите питомца и запросите его рекомендации через `GET /api/pets/{id}/recommendation`.

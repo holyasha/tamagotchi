@@ -4,7 +4,7 @@
 
 ## Что добавлено
 
-- Prometheus Registry и отдельный management HTTP-сервер на loopback: pet-service `9080`, recommendation-service `9083`, gateway `9088`.
+- Prometheus Registry и отдельный management HTTP-сервер на loopback: pet-service `29080`, recommendation-service `29083`, gateway `29088`.
 - Метрики HTTP, гистограммы задержки и JVM; прикладные `pet.recommendation.requests`, `pet.recommendation.processing`, `pet.recommendation.active` с ограниченными метками `result=success|failure`.
 - Пробы `/livez` и `/readyz` на бизнес-портах; readiness pet-service зависит от PostgreSQL, gateway — от Redis, liveness не зависит от внешних хранилищ.
 - Структурированные JSON ECS-логи в `runtime-logs/` с полями корреляции, которые уже используются в проекте PR6.
@@ -31,7 +31,7 @@
    - из корня проекта: `./mvnw.cmd spring-boot:run` — pet-service;
    - перейти в `recommendation-service` и выполнить `../mvnw.cmd spring-boot:run`;
    - перейти в `gateway-service` и выполнить `../mvnw.cmd spring-boot:run`.
-7. Открыть Prometheus Targets: `http://localhost:9090/targets`. Ожидаются три UP: `gateway-service`, `pet-service`, `recommendation-service`.
+7. Открыть Prometheus Targets: `http://localhost:19090/targets`. Ожидаются три UP: `gateway-service`, `pet-service`, `recommendation-service`.
 8. Открыть Grafana: `http://localhost:3000` (admin / admin-dev-only), дашборд `Tamagotchi — Observability`.
 
 ## Проверка изоляции Actuator
@@ -39,10 +39,10 @@
 В `pwsh` выполнить:
 
 ```powershell
-(Invoke-WebRequest http://localhost:9080/actuator/prometheus).StatusCode
-(Invoke-WebRequest http://localhost:9083/actuator/prometheus).StatusCode
-(Invoke-WebRequest http://localhost:9088/actuator/prometheus).StatusCode
-(Invoke-WebRequest http://localhost:8080/actuator/prometheus -SkipHttpErrorCheck).StatusCode
+(Invoke-WebRequest http://localhost:29080/actuator/prometheus).StatusCode
+(Invoke-WebRequest http://localhost:29083/actuator/prometheus).StatusCode
+(Invoke-WebRequest http://localhost:29088/actuator/prometheus).StatusCode
+(Invoke-WebRequest http://localhost:28080/actuator/prometheus -SkipHttpErrorCheck).StatusCode
 ```
 
 Три служебных адреса должны отвечать `200`; на основном бизнес-порту endpoint Prometheus не должен быть опубликован. Management-порты привязаны к `127.0.0.1`; не меняйте адрес на `0.0.0.0` без сетевых ограничений.
@@ -79,7 +79,7 @@ try {
 ./scripts/generate-recommendation-traffic.ps1 -Count 20 -IntervalMs 200
 ```
 
-Алерты доступны в `http://localhost:9090/alerts` и `http://localhost:9093`. Они могут оставаться активными до выхода ошибок из скользящего минутного окна.
+Алерты доступны в `http://localhost:19090/alerts` и `http://localhost:9093`. Они могут оставаться активными до выхода ошибок из скользящего минутного окна.
 
 ## PromQL и SLI/SLO
 

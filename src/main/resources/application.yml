@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${SERVER_PORT:28080}
   servlet:
     session:
       timeout: 30m
@@ -49,10 +49,17 @@ app:
     initial-wait: 150ms
     max-wait: 1s
     jitter: 0.5
+  recommendation-protection:
+    window-size: 10
+    minimum-calls: 5
+    failure-threshold: 50
+    open-wait: 10s
+    half-open-calls: 2
+    max-concurrent-calls: 4
 
 management:
   server:
-    port: ${MANAGEMENT_PORT:9080}
+    port: ${MANAGEMENT_PORT:29080}
     address: ${MANAGEMENT_ADDRESS:127.0.0.1}
   metrics:
     distribution:

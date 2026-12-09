@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:8088}
+  port: ${SERVER_PORT:28088}
   reactive:
     session:
       cookie:
@@ -40,10 +40,10 @@ spring:
         webflux:
           httpclient:
             connect-timeout: 500
-            response-timeout: 3s
+            response-timeout: 6s
           routes:
             - id: tamagotchi-pets
-              uri: ${TAMAGOTCHI_API_URL:http://localhost:8080}
+              uri: ${TAMAGOTCHI_API_URL:http://127.0.0.1:28080}
               predicates:
                 - Path=/api/pets,/api/pets/**
               filters:
@@ -51,7 +51,7 @@ spring:
 
 management:
   server:
-    port: ${MANAGEMENT_PORT:9088}
+    port: ${MANAGEMENT_PORT:29088}
     address: ${MANAGEMENT_ADDRESS:127.0.0.1}
   metrics:
     distribution:

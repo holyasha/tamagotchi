@@ -12,14 +12,14 @@ scrape_configs:
     metrics_path: /actuator/prometheus
     scrape_protocols: [OpenMetricsText1.0.0, PrometheusText0.0.4]
     static_configs:
-      - targets: ["host.docker.internal:9088"]
+      - targets: ["host.docker.internal:29088"]
   - job_name: pet-service
     metrics_path: /actuator/prometheus
     scrape_protocols: [OpenMetricsText1.0.0, PrometheusText0.0.4]
     static_configs:
-      - targets: ["host.docker.internal:9080"]
+      - targets: ["host.docker.internal:29080"]
   - job_name: recommendation-service
     metrics_path: /actuator/prometheus
     scrape_protocols: [OpenMetricsText1.0.0, PrometheusText0.0.4]
     static_configs:
-      - targets: ["host.docker.internal:9083"]
+      - targets: ["host.docker.internal:29083"]
