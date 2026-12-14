@@ -1,0 +1,16 @@
+Go Alpine builder = golang:1.24-alpine3.20
+v3 build 196 s
+go-service:v3 32.8MB
+size_bytes=8843743 layers=5 user=appuser
+v4 build 10 s
+go-service:v4 20.7MB
+size_bytes=5212547 layers=4 user=appuser
+v5 build 16 s
+go-service:v5 24.8MB
+size_bytes=5650368 layers=13 user=65532:65532
+v2 build 111 s
+go-service:v2 998MB
+size_bytes=209485502 layers=10 user=
+v1 build 216 s
+go-service:v1 1.92GB
+size_bytes=450835274 layers=12 user=

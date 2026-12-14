@@ -1,0 +1,51 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.alpine
+#1 transferring dockerfile: 1.27kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24-alpine3.20
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 120B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [sdk 1/5] FROM docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#5 resolve docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 81B done
+#4 DONE 0.0s
+
+#6 [sdk 4/5] RUN go mod download
+#6 CACHED
+
+#7 [sdk 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [sdk 3/5] COPY go.mod go.sum ./
+#8 CACHED
+
+#9 [sdk 5/5] COPY main.go ./
+#9 CACHED
+
+#10 [v2 1/1] RUN GOMAXPROCS=2 go build -o /server
+#10 DONE 71.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 24.8s done
+#11 exporting manifest sha256:cc4e0f61ae2b2c8f4148d283d4a3c802cbee52930480922b1e8b9d0c13728f3c 0.0s done
+#11 exporting config sha256:39aa78d9fc3bd2e536eebfbc9c91265957e4e60a082882df8bf71463d3c2ec03 0.0s done
+#11 exporting attestation manifest sha256:6b7ab3f40a4c88dc328e58f197cadb2976e34f5d1ed9ed3b744fdbf005273305 0.0s done
+#11 exporting manifest list sha256:152e66e42bb82d5bff1748b311755d22c0d1f4ed72ce945b0d037933a308dd72
+#11 exporting manifest list sha256:152e66e42bb82d5bff1748b311755d22c0d1f4ed72ce945b0d037933a308dd72 0.0s done
+#11 naming to docker.io/library/go-service:v2 done
+#11 unpacking to docker.io/library/go-service:v2
+#11 unpacking to docker.io/library/go-service:v2 12.6s done
+#11 DONE 37.7s

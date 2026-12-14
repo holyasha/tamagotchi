@@ -1,0 +1,159 @@
+name: tamagotchi-lab7-optimized
+services:
+  entry:
+    image: nginx:1.28-alpine
+    user: "101:101"
+    entrypoint: ["nginx", "-g", "daemon off;", "-c", "/etc/nginx/lab.conf"]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:18088:18088"]
+    volumes:
+      - ./infra/docker-lab/nginx.conf:/etc/nginx/lab.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18088/entry-health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      default:
+        aliases: [tamagotchi.localhost]
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-course}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_DB: tamagotchi
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d tamagotchi"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:8.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.2
+    command: ["start-dev", "--import-realm", "--health-enabled=true"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?Set KC_ADMIN_PASSWORD in the env file}
+      KC_HOSTNAME: http://tamagotchi.localhost:18088
+      KC_PROXY_HEADERS: xforwarded
+      JAVA_OPTS_KC_HEAP: -Xms96m -Xmx224m
+      LAB_SERVICE_CLIENT_SECRET: ${LAB_SERVICE_CLIENT_SECRET:-}
+      LAB_BFF_CLIENT_SECRET: ${LAB_BFF_CLIENT_SECRET:-}
+      LAB_EDITOR_PASSWORD: ${LAB_EDITOR_PASSWORD:-}
+    volumes:
+      - ./infra/docker-lab/tamagotchi-realm.json:/opt/keycloak/data/import/tamagotchi-realm.json:ro
+      - keycloak-data:/opt/keycloak/data
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/9000
+          printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3
+          read -r status <&3
+          [[ "$$status" == *" 200 "* ]]
+      interval: 5s
+      timeout: 3s
+      start_period: 60s
+      retries: 15
+  recommendation-service:
+    build:
+      context: ./recommendation-service
+      dockerfile: Dockerfile
+    image: tamagotchi/recommendation:optimized
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+    environment:
+      SERVER_PORT: 8083
+      MANAGEMENT_PORT: 9083
+      MANAGEMENT_ADDRESS: 0.0.0.0
+      OIDC_ISSUER: http://tamagotchi.localhost:18088/realms/tamagotchi
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tamagotchi/protocol/openid-connect/certs
+      TRACING_SAMPLING_PROBABILITY: "0.0"
+      LOG_DIR: /tmp
+    depends_on:
+      keycloak: {condition: service_healthy}
+      entry: {condition: service_healthy}
+  pet-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tamagotchi/pet:optimized
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+    environment:
+      SERVER_PORT: 8080
+      MANAGEMENT_PORT: 9080
+      MANAGEMENT_ADDRESS: 0.0.0.0
+      TAMAGOTCHI_DB_URL: jdbc:postgresql://postgres:5432/tamagotchi
+      DB_USER: ${DB_USER:-course}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      OIDC_ISSUER: http://tamagotchi.localhost:18088/realms/tamagotchi
+      OIDC_TOKEN_URI: http://keycloak:8080/realms/tamagotchi/protocol/openid-connect/token
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tamagotchi/protocol/openid-connect/certs
+      TRACING_SAMPLING_PROBABILITY: "0.0"
+      SERVICE_CLIENT_SECRET: ${LAB_SERVICE_CLIENT_SECRET:-}
+      RECOMMENDATION_URL: http://recommendation-service:8083
+      LOG_DIR: /tmp
+    depends_on:
+      postgres: {condition: service_healthy}
+      recommendation-service: {condition: service_healthy}
+  gateway-service:
+    build:
+      context: ./gateway-service
+      dockerfile: Dockerfile
+    image: tamagotchi/gateway:optimized
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+    environment:
+      SERVER_PORT: 8088
+      MANAGEMENT_PORT: 9088
+      MANAGEMENT_ADDRESS: 0.0.0.0
+      REDIS_HOST: redis
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_KEYCLOAK_TOKEN_URI: http://keycloak:8080/realms/tamagotchi/protocol/openid-connect/token
+      SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/tamagotchi/protocol/openid-connect/certs
+      SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_KEYCLOAK_USER_INFO_URI: http://keycloak:8080/realms/tamagotchi/protocol/openid-connect/userinfo
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_KEYCLOAK_CLIENT_SECRET: ${LAB_BFF_CLIENT_SECRET:-}
+      TAMAGOTCHI_API_URL: http://pet-service:8080
+      OIDC_ISSUER: http://tamagotchi.localhost:18088/realms/tamagotchi
+      TRACING_SAMPLING_PROBABILITY: "0.0"
+      LOG_DIR: /tmp
+    depends_on:
+      redis: {condition: service_healthy}
+      pet-service: {condition: service_healthy}
+volumes:
+  pgdata:
+  redis-data:
+  keycloak-data:

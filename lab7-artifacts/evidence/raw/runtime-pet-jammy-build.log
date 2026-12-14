@@ -1,0 +1,12 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.03kB 0.2s done
+#1 DONE 13.9s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-jammy
+ERROR: failed to build: failed to receive status: rpc error: code = Unavailable desc = error reading from server: EOF

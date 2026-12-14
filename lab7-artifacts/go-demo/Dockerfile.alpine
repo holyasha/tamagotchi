@@ -1,0 +1,40 @@
+ARG GO_ALPINE=golang:1.24-alpine3.20
+FROM ${GO_ALPINE} AS sdk
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+COPY main.go ./
+
+FROM sdk AS v2
+RUN GOMAXPROCS=2 go build -o /server
+EXPOSE 8080
+CMD ["/server"]
+
+FROM sdk AS builder
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup \
+    && apk add --no-cache ca-certificates tzdata
+RUN CGO_ENABLED=0 GOMAXPROCS=2 go build -ldflags="-s -w" -o /server
+
+FROM alpine:3.20 AS v3
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
+COPY --from=builder --chown=appuser:appgroup --chmod=755 /server /server
+USER appuser
+EXPOSE 8080
+CMD ["/server"]
+
+FROM scratch AS v4
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
+COPY --from=builder /etc/passwd /etc/group /etc/
+COPY --from=builder --chown=appuser:appgroup --chmod=755 /server /server
+USER appuser
+EXPOSE 8080
+CMD ["/server"]
+
+FROM gcr.io/distroless/static-debian12:nonroot AS v5
+COPY --from=builder --chown=65532:65532 --chmod=755 /server /server
+USER 65532:65532
+EXPOSE 8080
+CMD ["/server"]

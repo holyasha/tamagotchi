@@ -1,0 +1,37 @@
+0B CMD ["java" "-jar" "target/recommendation-service-0.0.1-SNAPSHOT.jar"]
+0B HEALTHCHECK &{["CMD" "java" "-cp" "/health" "HealthCheck" "http://127.0.0.1:9083/actuator/health/readiness"] "10s" "3s" "1m0s" "0s" '\x05'}
+0B EXPOSE [8083/tcp]
+129MB RUN /bin/sh -c mvn -B -DskipTests package && mkdir -p /health && javac -d /health docker-health/HealthCheck.java # buildkit
+147kB COPY . . # buildkit
+8.19kB WORKDIR /workspace
+0B CMD ["mvn"]
+0B ENTRYPOINT ["/usr/local/bin/mvn-entrypoint.sh"]
+0B ENV MAVEN_CONFIG=/root/.m2
+0B ARG USER_HOME_DIR=/root
+0B ARG MAVEN_VERSION=3.9.9
+12.3kB RUN /bin/sh -c ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
+4.1kB COPY /usr/share/maven/ref/settings-docker.xml /usr/share/maven/ref/settings-docker.xml # buildkit
+20.5kB COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
+10.9MB COPY /usr/share/maven /usr/share/maven # buildkit
+0B ENV MAVEN_HOME=/usr/share/maven
+0B LABEL org.opencontainers.image.description=Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
+0B LABEL org.opencontainers.image.url=https://github.com/carlossg/docker-maven
+0B LABEL org.opencontainers.image.source=https://github.com/carlossg/docker-maven
+0B LABEL org.opencontainers.image.title=Apache Maven
+78.3MB RUN /bin/sh -c apt-get update   && apt-get install -y ca-certificates curl git openssh-client --no-install-recommends   && rm -rf /var/lib/apt/lists/* # buildkit
+0B CMD ["jshell"]
+0B ENTRYPOINT ["/__cacert_entrypoint.sh"]
+12.3kB COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
+12.3kB RUN /bin/sh -c set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
+308MB RUN /bin/sh -c set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='974d3acef0b7193f541acb61b76e81670890551366625d4f6ca01b91ac152ce0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.7%2B6/OpenJDK21U-jdk_x64_linux_hotspot_21.0.7_6.tar.gz';          ;;        arm64)          ESUM='31dba70ba928c78c20d62049ac000f79f7a7ab11f9d9c11e703f52d60aa64f93';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.7%2B6/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.7_6.tar.gz';          ;;        ppc64el)          ESUM='2ddc0dc14b07d9e853875aac7f84c23826fff18b9cea618c93efe0bcc8f419c2';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.7%2B6/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.7_6.tar.gz';          ;;        riscv64)          ESUM='d75f33ee7f9e5532bce263db83443ffed7d9bae7ff3ed41e48d137808adfe513';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.7%2B6/OpenJDK21U-jdk_riscv64_linux_hotspot_21.0.7_6.tar.gz';          ;;        s390x)          ESUM='216edbccab2d677639c90d2cb09dfa39c257788a62b8b83d879528c447b9ad33';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.7%2B6/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.7_6.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
+0B ENV JAVA_VERSION=jdk-21.0.7+6
+68.8MB RUN /bin/sh -c set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
+0B ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
+0B ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0B ENV JAVA_HOME=/opt/java/openjdk
+0B /bin/sh -c #(nop)  CMD ["/bin/bash"]
+87.6MB /bin/sh -c #(nop) ADD file:598ca0108009b5c2e9e6f4fc4bd19a6bcd604fccb5b9376fac14a75522a5cfa3 in / 
+0B /bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04
+0B /bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu
+0B /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH
+0B /bin/sh -c #(nop)  ARG RELEASE

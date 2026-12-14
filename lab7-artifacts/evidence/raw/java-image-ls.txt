@@ -1,0 +1,6 @@
+tamagotchi/pet:optimized 444MB
+tamagotchi/recommendation:optimized 366MB
+tamagotchi/gateway:optimized 438MB
+tamagotchi/gateway:baseline 1.18GB
+tamagotchi/pet:baseline 1.22GB
+tamagotchi/recommendation:baseline 1.03GB

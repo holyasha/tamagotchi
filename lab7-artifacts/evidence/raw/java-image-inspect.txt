@@ -1,0 +1,6 @@
+tamagotchi/pet:baseline 436422255 13 ""
+tamagotchi/pet:optimized 147157431 8 "10001:10001"
+tamagotchi/gateway:baseline 416919332 13 ""
+tamagotchi/gateway:optimized 144614785 8 "10001:10001"
+tamagotchi/recommendation:baseline 348567160 13 ""
+tamagotchi/recommendation:optimized 110316859 8 "10001:10001"

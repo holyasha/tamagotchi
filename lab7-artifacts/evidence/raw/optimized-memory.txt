@@ -1,0 +1,3 @@
+tamagotchi-lab7-optimized-gateway-service-1 236.4MiB / 256MiB 92.36%
+tamagotchi-lab7-optimized-pet-service-1 231.1MiB / 256MiB 90.29%
+tamagotchi-lab7-optimized-recommendation-service-1 168.4MiB / 256MiB 65.78%

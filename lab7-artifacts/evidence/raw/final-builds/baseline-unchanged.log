@@ -1,0 +1,135 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.65kB done
+#1 DONE 0.0s
+
+#2 [pet-service internal] load build definition from Dockerfile.baseline
+#2 transferring dockerfile: 534B 0.0s done
+#2 DONE 0.1s
+
+#3 [gateway-service internal] load build definition from Dockerfile.baseline
+#3 transferring dockerfile: 539B done
+#3 DONE 0.1s
+
+#4 [recommendation-service internal] load build definition from Dockerfile.baseline
+#4 transferring dockerfile: 546B 0.0s done
+#4 DONE 0.1s
+
+#5 [gateway-service internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#5 DONE 7.5s
+
+#6 [pet-service 1/4] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#6 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.1s done
+#6 DONE 0.1s
+
+#7 [pet-service 2/4] WORKDIR /workspace
+#7 CACHED
+
+#8 [pet-service internal] load .dockerignore
+#8 transferring context: 231B 0.0s done
+#8 DONE 0.1s
+
+#9 [gateway-service internal] load .dockerignore
+#9 transferring context: 165B 0.0s done
+#9 DONE 0.1s
+
+#10 [pet-service internal] load build context
+#10 ...
+
+#6 [gateway-service 1/4] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#6 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.1s done
+#6 DONE 0.1s
+
+#7 [gateway-service 2/4] WORKDIR /workspace
+#7 CACHED
+
+#11 [recommendation-service internal] load .dockerignore
+#11 transferring context: 165B done
+#11 DONE 0.2s
+
+#10 [pet-service internal] load build context
+#10 ...
+
+#6 [recommendation-service 1/4] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#6 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.1s done
+#6 DONE 0.1s
+
+#7 [recommendation-service 2/4] WORKDIR /workspace
+#7 CACHED
+
+#12 [gateway-service internal] load build context
+#12 transferring context: 1.47kB 0.0s done
+#12 DONE 0.1s
+
+#13 [gateway-service 3/4] COPY . .
+#13 CACHED
+
+#14 [gateway-service 4/4] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health docker-health/HealthCheck.java
+#14 CACHED
+
+#10 [pet-service internal] load build context
+#10 transferring context: 10.03kB 0.1s done
+#10 DONE 0.2s
+
+#15 [recommendation-service internal] load build context
+#15 transferring context: 21.54kB 0.1s done
+#15 DONE 0.2s
+
+#16 [pet-service 3/4] COPY . .
+#16 CACHED
+
+#17 [pet-service 4/4] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health docker/health/HealthCheck.java
+#17 CACHED
+
+#18 [gateway-service] exporting to image
+#18 exporting layers 0.0s done
+#18 exporting manifest sha256:1cd215154d6b0fc644e30ed2ecec9328d0ecf0da2216c8e50e74c4b0cc63a0fb done
+#18 exporting config sha256:a3648bb0e4415cefec716d671d2b1987c244f4aca3ff983c3ca43cd4bdaeacd5 done
+#18 exporting attestation manifest sha256:b9fc982322ce94b7d9dab267ffd8323352626c97118e6df3345d7d81a3aef797
+#18 ...
+
+#19 [recommendation-service 3/4] COPY . .
+#19 CACHED
+
+#20 [recommendation-service 4/4] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health docker-health/HealthCheck.java
+#20 CACHED
+
+#18 [gateway-service] exporting to image
+#18 exporting attestation manifest sha256:b9fc982322ce94b7d9dab267ffd8323352626c97118e6df3345d7d81a3aef797 0.1s done
+#18 exporting manifest list sha256:1c78ae7e1de347f3eb68d49cbcf6a58ae9c5df94d13d188e7623c935bb6f094b
+#18 exporting manifest list sha256:1c78ae7e1de347f3eb68d49cbcf6a58ae9c5df94d13d188e7623c935bb6f094b 0.1s done
+#18 naming to docker.io/tamagotchi/gateway:baseline 0.0s done
+#18 unpacking to docker.io/tamagotchi/gateway:baseline 0.1s done
+#18 DONE 0.6s
+
+#21 [recommendation-service] exporting to image
+#21 exporting layers 0.0s done
+#21 exporting manifest sha256:f74dd52cb6245ff5f1e07735b25f2b1074c00551b5a5e6139ae5909535f13c8c 0.0s done
+#21 exporting config sha256:6307a03979dcc4f8384079dd6039eb32a824196a7cba86c0ce02f60df3bd2aec 0.0s done
+#21 exporting attestation manifest sha256:de7c3a9404aa0d37575c457324f277e5a67a22654cffc6fb989984ec23574332 0.1s done
+#21 exporting manifest list sha256:962522d3013095f5cbdcef0a78fe0760fd86daf976b5609fb0e0d87b642e746a
+#21 exporting manifest list sha256:962522d3013095f5cbdcef0a78fe0760fd86daf976b5609fb0e0d87b642e746a 0.1s done
+#21 naming to docker.io/tamagotchi/recommendation:baseline 0.1s done
+#21 unpacking to docker.io/tamagotchi/recommendation:baseline 0.1s done
+#21 DONE 1.1s
+
+#22 [gateway-service] resolving provenance for metadata file
+#22 DONE 0.1s
+
+#23 [pet-service] exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:648c4f8a685e899b5d8eb04314c43738b0ab7ce3c0414d8264344321592bac8e 0.0s done
+#23 exporting config sha256:f6ddf457b0b552363a76f02edffc07ae87b5c5f6c2f58383a8addf61323937cd 0.0s done
+#23 exporting attestation manifest sha256:cd17cb1503dae7c03cbf700f2bb0360599f34aabd068ead3edcda43a73eb3858 0.2s done
+#23 exporting manifest list sha256:b186af99dcbe092fd4cd5d23882f80c3d8bc791346d0797faf2f45f2f59e5ebe 0.1s done
+#23 naming to docker.io/tamagotchi/pet:baseline 0.0s done
+#23 unpacking to docker.io/tamagotchi/pet:baseline 0.1s done
+#23 DONE 1.1s
+
+#24 [recommendation-service] resolving provenance for metadata file
+#24 DONE 0.2s
+
+#25 [pet-service] resolving provenance for metadata file
+#25 DONE 0.1s
+ tamagotchi/recommendation:baseline  Built
+ tamagotchi/gateway:baseline  Built
+ tamagotchi/pet:baseline  Built

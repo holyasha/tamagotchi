@@ -1,0 +1,8 @@
+NAME                                                 IMAGE                                 COMMAND                  SERVICE                  CREATED         STATUS                        PORTS
+tamagotchi-lab7-optimized-entry-1                    nginx:1.28-alpine                     "nginx -g 'daemon of…"   entry                    2 minutes ago   Up 2 minutes (healthy)        127.0.0.1:18088->18088/tcp
+tamagotchi-lab7-optimized-gateway-service-1          tamagotchi/gateway:optimized          "java -XX:MaxRAMPerc…"   gateway-service          2 minutes ago   Up 29 seconds (healthy)       8088/tcp
+tamagotchi-lab7-optimized-keycloak-1                 quay.io/keycloak/keycloak:26.3.2      "/opt/keycloak/bin/k…"   keycloak                 2 minutes ago   Up 2 minutes (healthy)        8080/tcp, 8443/tcp, 9000/tcp
+tamagotchi-lab7-optimized-pet-service-1              tamagotchi/pet:optimized              "java -XX:MaxRAMPerc…"   pet-service              2 minutes ago   Up 51 seconds (healthy)       8080/tcp
+tamagotchi-lab7-optimized-postgres-1                 postgres:17.6-alpine                  "docker-entrypoint.s…"   postgres                 2 minutes ago   Up 2 minutes (healthy)        5432/tcp
+tamagotchi-lab7-optimized-recommendation-service-1   tamagotchi/recommendation:optimized   "java -XX:MaxRAMPerc…"   recommendation-service   2 minutes ago   Up About a minute (healthy)   8083/tcp
+tamagotchi-lab7-optimized-redis-1                    redis:8.2-alpine                      "docker-entrypoint.s…"   redis                    2 minutes ago   Up 2 minutes (healthy)        6379/tcp

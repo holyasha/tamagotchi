@@ -1,0 +1,35 @@
+curl GET /bff/me → HTTP 200, 0.057193 с
+editor
+curl GET /bff/csrf → HTTP 200, 0.044279 с
+curl POST /api/pets → HTTP 201, 0.082189 с
+curl GET /api/pets/7d7933a4-0b78-4a74-ad7c-89595f194e5f/recommendation → HTTP 200, 0.747557 с
+{"petId":"7d7933a4-0b78-4a74-ad7c-89595f194e5f","recommendations":["Следить за уровнем сытости питомца","Регулярно играть с питомцем для поддержания настроения","Контролировать здоровье и своевременно давать отдых"]}
+ Container tamagotchi-lab7-optimized-recommendation-service-1  Stopping
+ Container tamagotchi-lab7-optimized-recommendation-service-1  Stopped
+curl GET /api/pets/7d7933a4-0b78-4a74-ad7c-89595f194e5f → HTTP 200, 0.110346 с
+curl GET /api/pets/7d7933a4-0b78-4a74-ad7c-89595f194e5f/recommendation → HTTP 500, 0.669111 с
+ Container tamagotchi-lab7-optimized-entry-1  Running
+ Container tamagotchi-lab7-optimized-keycloak-1  Running
+ Container tamagotchi-lab7-optimized-keycloak-1  Waiting
+ Container tamagotchi-lab7-optimized-entry-1  Waiting
+ Container tamagotchi-lab7-optimized-keycloak-1  Healthy
+ Container tamagotchi-lab7-optimized-entry-1  Healthy
+ Container tamagotchi-lab7-optimized-recommendation-service-1  Starting
+ Container tamagotchi-lab7-optimized-recommendation-service-1  Started
+ Container tamagotchi-lab7-optimized-recommendation-service-1  Waiting
+ Container tamagotchi-lab7-optimized-entry-1  Waiting
+ Container tamagotchi-lab7-optimized-keycloak-1  Waiting
+ Container tamagotchi-lab7-optimized-entry-1  Healthy
+ Container tamagotchi-lab7-optimized-keycloak-1  Healthy
+ Container tamagotchi-lab7-optimized-recommendation-service-1  Healthy
+curl GET /api/pets/7d7933a4-0b78-4a74-ad7c-89595f194e5f/recommendation → HTTP 200, 0.567932 с
+recommendation-service-1  | 2026-12-10T16:29:17.806Z  INFO 7 --- [nio-8083-exec-1] [tamagotchi-recommendation-service,trace_id=4512e1d80536929d2e7b9543cd4b2ab2,span_id=a5efe2ac04f702a9,request_id=f8f08034-f507-430b-a09b-65a2a261eecc] c.e.t.r.config.RequestIdFilter           : HTTP request method=GET path=/internal/recommendations/7d7933a4-0b78-4a74-ad7c-89595f194e5f
+pet-service-1             | 2026-12-10T16:29:17.721Z  INFO 7 --- [nio-8080-exec-7] [tamagotchi-pet-service,trace_id=4512e1d80536929d2e7b9543cd4b2ab2,span_id=f7a3d09f1a94a2ae,request_id=f8f08034-f507-430b-a09b-65a2a261eecc] c.e.tamagotchi.config.RequestIdFilter    : HTTP request method=GET path=/api/pets/7d7933a4-0b78-4a74-ad7c-89595f194e5f/recommendation
+pet-service-1             | 2026-12-10T16:29:17.737Z  INFO 7 --- [nio-8080-exec-7] [tamagotchi-pet-service,trace_id=4512e1d80536929d2e7b9543cd4b2ab2,span_id=f7a3d09f1a94a2ae,request_id=f8f08034-f507-430b-a09b-65a2a261eecc] c.e.t.service.RecommendationClient       : Calling tamagotchi-recommendation-service petId=7d7933a4-0b78-4a74-ad7c-89595f194e5f
+pet-service-1             | 2026-12-10T16:29:19.716Z  INFO 7 --- [nio-8080-exec-8] [tamagotchi-pet-service,trace_id=0910940428bb18c1f6bc9394193c0df6,span_id=f9aa7312d9070ddf,request_id=d64aa5f1-396a-4063-82e0-2dfa3b190158] c.e.tamagotchi.config.RequestIdFilter    : HTTP request method=GET path=/api/pets/7d7933a4-0b78-4a74-ad7c-89595f194e5f
+recommendation-service-1  | 2026-12-10T16:29:33.124Z  INFO 7 --- [nio-8083-exec-1] [tamagotchi-recommendation-service,trace_id=27c39f83db945bd5bf05646aed7f1958,span_id=6ecb2e78918f219c,request_id=466eeece-206b-47b9-96fc-0c1115ec99a4] c.e.t.r.config.RequestIdFilter           : HTTP request method=GET path=/internal/recommendations/7d7933a4-0b78-4a74-ad7c-89595f194e5f
+pet-service-1             | 2026-12-10T16:29:19.849Z  INFO 7 --- [nio-8080-exec-9] [tamagotchi-pet-service,trace_id=814e907f331e4aa74ad98a3adee89ae2,span_id=ad7c4444c8096fd3,request_id=c92ff744-a07a-4ae6-a267-4567a6e491f0] c.e.tamagotchi.config.RequestIdFilter    : HTTP request method=GET path=/api/pets/7d7933a4-0b78-4a74-ad7c-89595f194e5f/recommendation
+pet-service-1             | 2026-12-10T16:29:19.870Z  INFO 7 --- [nio-8080-exec-9] [tamagotchi-pet-service,trace_id=814e907f331e4aa74ad98a3adee89ae2,span_id=ad7c4444c8096fd3,request_id=c92ff744-a07a-4ae6-a267-4567a6e491f0] c.e.t.service.RecommendationClient       : Calling tamagotchi-recommendation-service petId=7d7933a4-0b78-4a74-ad7c-89595f194e5f
+pet-service-1             | 2026-12-10T16:29:20.444Z ERROR 7 --- [nio-8080-exec-9] [tamagotchi-pet-service,trace_id=,span_id=,request_id=] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://recommendation-service:8083/internal/recommendations/7d7933a4-0b78-4a74-ad7c-89595f194e5f": HTTP connect timed out] with root cause
+pet-service-1             | 2026-12-10T16:29:33.054Z  INFO 7 --- [io-8080-exec-10] [tamagotchi-pet-service,trace_id=27c39f83db945bd5bf05646aed7f1958,span_id=b83cc9ff414de5d9,request_id=466eeece-206b-47b9-96fc-0c1115ec99a4] c.e.tamagotchi.config.RequestIdFilter    : HTTP request method=GET path=/api/pets/7d7933a4-0b78-4a74-ad7c-89595f194e5f/recommendation
+pet-service-1             | 2026-12-10T16:29:33.069Z  INFO 7 --- [io-8080-exec-10] [tamagotchi-pet-service,trace_id=27c39f83db945bd5bf05646aed7f1958,span_id=b83cc9ff414de5d9,request_id=466eeece-206b-47b9-96fc-0c1115ec99a4] c.e.t.service.RecommendationClient       : Calling tamagotchi-recommendation-service petId=7d7933a4-0b78-4a74-ad7c-89595f194e5f

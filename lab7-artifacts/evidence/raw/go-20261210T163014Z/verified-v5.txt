@@ -1,0 +1,10 @@
+curl /health → {"status":"healthy","version":"1.0.0","uptime_seconds":0} HTTP 200
+curl /ready → {"status":"ready"} HTTP 200
+curl /metrics → {"goroutines":5,"memory_usage_mb":0,"cpu_cores":12} HTTP 200
+OCI runtime exec failed: exec failed: unable to start container process: exec: "sh": executable file not found in $PATH: unknown
+[GIN] 2026/12/10 - 16:36:03 | 200 |      89.082µs |      172.17.0.1 | GET      "/ready"
+[GIN] 2026/12/10 - 16:36:03 | 200 |     187.472µs |      172.17.0.1 | GET      "/health"
+[GIN] 2026/12/10 - 16:36:03 | 200 |      68.248µs |      172.17.0.1 | GET      "/ready"
+[GIN] 2026/12/10 - 16:36:03 | 200 |    1.034112ms |      172.17.0.1 | GET      "/metrics"
+2026/12/10 16:36:04 Shutting down server...
+2026/12/10 16:36:04 Server exiting

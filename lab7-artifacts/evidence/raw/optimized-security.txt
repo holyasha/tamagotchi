@@ -1,0 +1,24 @@
+
+pet-service
+user=10001:10001 readOnly=true memory=268435456 OOMKilled=false
+uid=10001 gid=10001 groups=10001
+10001:10001 /app/app.jar
+mvn, javac, /workspace/src: absent
+    Provider: cgroupv2
+    Memory Limit: 256.00M
+
+gateway-service
+user=10001:10001 readOnly=true memory=268435456 OOMKilled=false
+uid=10001 gid=10001 groups=10001
+10001:10001 /app/app.jar
+mvn, javac, /workspace/src: absent
+    Provider: cgroupv2
+    Memory Limit: 256.00M
+
+recommendation-service
+user=10001:10001 readOnly=true memory=268435456 OOMKilled=false
+uid=10001 gid=10001 groups=10001
+10001:10001 /app/app.jar
+mvn, javac, /workspace/src: absent
+    Provider: cgroupv2
+    Memory Limit: 256.00M

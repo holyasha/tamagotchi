@@ -1,0 +1,19 @@
+0B ENTRYPOINT ["java" "-XX:MaxRAMPercentage=70.0" "-jar" "/app/app.jar"]
+0B HEALTHCHECK &{["CMD" "java" "-cp" "/health" "HealthCheck" "http://127.0.0.1:9080/actuator/health/readiness"] "10s" "3s" "45s" "0s" '\x05'}
+0B EXPOSE [8080/tcp]
+0B USER 10001:10001
+12.3kB COPY /health /health # buildkit
+78.7MB COPY --chown=10001:10001 /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar /app/app.jar # buildkit
+8.19kB WORKDIR /app
+0B ARG APP_UID=10001
+0B ENTRYPOINT ["/__cacert_entrypoint.sh"]
+12.3kB COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
+12.3kB RUN /bin/sh -c set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
+165MB RUN /bin/sh -c set -eux;     ARCH="$(apk --print-arch)";     case "${ARCH}" in        aarch64)          ESUM='0236751150c82f1ef91be8cc32a36091a95e97650285fea848f2bb82311e5da7';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_alpine-linux_hotspot_21.0.13.1_2.tar.gz';          ;;        x86_64)          ESUM='72835f41a468ae949fc058f8ec6a73d303ca3e5ea165621e08aacb36bb537bba';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_alpine-linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz; # buildkit
+0B ENV JAVA_VERSION=jdk-21.0.13.1+2
+44MB RUN /bin/sh -c set -eux;     apk add --no-cache         fontconfig ttf-dejavu         gnupg         ca-certificates p11-kit-trust         musl-locales musl-locales-lang         tzdata         coreutils         openssl     ;     rm -rf /var/cache/apk/* # buildkit
+0B ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
+0B ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0B ENV JAVA_HOME=/opt/java/openjdk
+0B CMD ["/bin/sh"]
+9.09MB ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit

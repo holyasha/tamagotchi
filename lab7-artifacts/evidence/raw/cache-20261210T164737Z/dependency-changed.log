@@ -1,0 +1,32 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.13kB 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 ...
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 ERROR: failed to authorize: failed to fetch anonymous token: Get "https://auth.docker.io/token?scope=repository%3Alibrary%2Fmaven%3Apull&service=registry.docker.io": dial tcp: lookup auth.docker.io on 10.255.255.254:53: read udp 10.255.255.254:46236->10.255.255.254:53: i/o timeout
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 ERROR: failed to authorize: failed to fetch anonymous token: Get "https://auth.docker.io/token?scope=repository%3Alibrary%2Feclipse-temurin%3Apull&service=registry.docker.io": dial tcp: lookup auth.docker.io on 10.255.255.254:53: read udp 10.255.255.254:46236->10.255.255.254:53: i/o timeout
+------
+ > [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21:
+------
+------
+ > [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine:
+------
+Dockerfile:3
+--------------------
+   1 |     # Build stage: Maven/JDK and dependencies are not copied into runtime.
+   2 |     ARG RUNTIME_IMAGE=eclipse-temurin:21-jre-alpine
+   3 | >>> FROM maven:3.9.9-eclipse-temurin-21 AS builder
+   4 |     WORKDIR /workspace
+   5 |     COPY pom.xml pom.xml
+--------------------
+ERROR: failed to build: failed to solve: failed to fetch anonymous token: Get "https://auth.docker.io/token?scope=repository%3Alibrary%2Fmaven%3Apull&service=registry.docker.io": dial tcp: lookup auth.docker.io on 10.255.255.254:53: read udp 10.255.255.254:46236->10.255.255.254:53: i/o timeout

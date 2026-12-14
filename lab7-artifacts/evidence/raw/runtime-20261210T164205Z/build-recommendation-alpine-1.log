@@ -1,0 +1,27 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.14kB 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#3 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/library/maven/manifests/3.9.9-eclipse-temurin-21": dialing registry-1.docker.io:443 container via direct connection because static system has no HTTPS proxy: connecting to registry-1.docker.io:443: dial tcp: lookup registry-1.docker.io: no such host
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#2 CANCELED
+------
+ > [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21:
+------
+WARNING: current commit information was not captured by the build: failed to get git commit: <3>WSL (44963 - ) ERROR: UtilAcceptVsock:271: accept4 failed 110
+Dockerfile:3
+--------------------
+   1 |     # Build stage: Maven/JDK and dependencies are not copied into runtime.
+   2 |     ARG RUNTIME_IMAGE=eclipse-temurin:21-jre-alpine
+   3 | >>> FROM maven:3.9.9-eclipse-temurin-21 AS builder
+   4 |     WORKDIR /workspace
+   5 |     COPY pom.xml pom.xml
+--------------------
+ERROR: failed to build: failed to solve: maven:3.9.9-eclipse-temurin-21: failed to resolve source metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21: failed to do request: Head "https://registry-1.docker.io/v2/library/maven/manifests/3.9.9-eclipse-temurin-21": dialing registry-1.docker.io:443 container via direct connection because static system has no HTTPS proxy: connecting to registry-1.docker.io:443: dial tcp: lookup registry-1.docker.io: no such host

@@ -1,0 +1,132 @@
+{
+  "realm": "tamagotchi",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "service"
+      },
+      {
+        "name": "operator"
+      },
+      {
+        "name": "reader"
+      },
+      {
+        "name": "editor"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "tamagotchi-service-client",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${LAB_SERVICE_CLIENT_SECRET}",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "tamagotchi-recommendation-service",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "tamagotchi-bff",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${LAB_BFF_CLIENT_SECRET}",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": [
+        "http://tamagotchi.localhost:18088/login/oauth2/code/keycloak"
+      ],
+      "webOrigins": [
+        "http://tamagotchi.localhost:18088"
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "protocolMappers": [
+        {
+          "name": "aud-tamagotchi-pet-service",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "tamagotchi-pet-service",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "scopeMappings": [
+    {
+      "client": "tamagotchi-service-client",
+      "roles": [
+        "service"
+      ]
+    },
+    {
+      "client": "tamagotchi-bff",
+      "roles": [
+        "reader",
+        "editor"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-tamagotchi-service-client",
+      "enabled": true,
+      "serviceAccountClientId": "tamagotchi-service-client",
+      "realmRoles": [
+        "service"
+      ]
+    },
+    {
+      "username": "editor",
+      "firstName": "Tamagotchi",
+      "lastName": "Caretaker",
+      "enabled": true,
+      "email": "editor@example.test",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${LAB_EDITOR_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "reader",
+        "editor"
+      ]
+    }
+  ]
+}

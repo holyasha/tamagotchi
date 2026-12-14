@@ -1,0 +1,10 @@
+curl /health → {"status":"healthy","version":"1.0.0","uptime_seconds":0} HTTP 200
+curl /ready → {"status":"ready"} HTTP 200
+curl /metrics → {"goroutines":5,"memory_usage_mb":0,"cpu_cores":12} HTTP 200
+uid=100(appuser) gid=101(appgroup) groups=101(appgroup)
+[GIN] 2026/12/10 - 16:39:31 | 200 |      49.708µs |      172.17.0.1 | GET      "/ready"
+[GIN] 2026/12/10 - 16:39:31 | 200 |      90.896µs |      172.17.0.1 | GET      "/health"
+[GIN] 2026/12/10 - 16:39:31 | 200 |      53.671µs |      172.17.0.1 | GET      "/ready"
+[GIN] 2026/12/10 - 16:39:31 | 200 |    1.083353ms |      172.17.0.1 | GET      "/metrics"
+2026/12/10 16:39:32 Shutting down server...
+2026/12/10 16:39:32 Server exiting

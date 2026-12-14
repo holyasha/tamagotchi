@@ -1,0 +1,1 @@
+/tamagotchi-lab7-optimized-pet-service-run-c62b27411d11 exited unhealthy OOMKilled=true

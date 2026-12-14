@@ -1,0 +1,10 @@
+curl GET /bff/me → HTTP 200, 0.044577 с
+editor
+curl GET /bff/csrf → HTTP 200, 0.052276 с
+curl POST /api/pets → HTTP 201, 2.336944 с
+curl GET /api/pets/6e7e31c9-e65f-4d1c-b246-c6bf85927536/recommendation → HTTP 200, 1.574086 с
+{"petId":"6e7e31c9-e65f-4d1c-b246-c6bf85927536","recommendations":["Следить за уровнем сытости питомца","Регулярно играть с питомцем для поддержания настроения","Контролировать здоровье и своевременно давать отдых"]}
+pet-service-1  | 2026-12-10T16:31:59.580Z  INFO 1 --- [nio-8080-exec-2] [tamagotchi,trace_id=f6b14f568222cda2f6e8778696bdd56b,span_id=5750144344a429d5,request_id=1d514ade-da01-4771-9c93-6ca32d83d816] c.e.tamagotchi.config.RequestIdFilter    : HTTP request method=GET path=/api/pets/6e7e31c9-e65f-4d1c-b246-c6bf85927536/recommendation
+pet-service-1  | 2026-12-10T16:31:59.610Z  INFO 1 --- [nio-8080-exec-2] [tamagotchi,trace_id=f6b14f568222cda2f6e8778696bdd56b,span_id=5750144344a429d5,request_id=1d514ade-da01-4771-9c93-6ca32d83d816] c.e.t.service.RecommendationClient       : Calling tamagotchi-recommendation-service petId=6e7e31c9-e65f-4d1c-b246-c6bf85927536
+recommendation-service-1  | 2026-12-10T16:32:00.282Z  INFO 1 --- [nio-8083-exec-1] [tamagotchi-recommendation-service,trace_id=f6b14f568222cda2f6e8778696bdd56b,span_id=a6dec2b181ca93f1,request_id=1d514ade-da01-4771-9c93-6ca32d83d816] c.e.t.r.config.RequestIdFilter           : HTTP request method=GET path=/internal/recommendations/6e7e31c9-e65f-4d1c-b246-c6bf85927536
+recommendation-service-1  | 2026-12-10T16:32:01.060Z  INFO 1 --- [nio-8083-exec-2] [tamagotchi-recommendation-service,trace_id=f6b14f568222cda2f6e8778696bdd56b,span_id=d52919a2cbaa3a48,request_id=1d514ade-da01-4771-9c93-6ca32d83d816] c.e.t.r.config.RequestIdFilter           : HTTP request method=GET path=/internal/recommendations/6e7e31c9-e65f-4d1c-b246-c6bf85927536

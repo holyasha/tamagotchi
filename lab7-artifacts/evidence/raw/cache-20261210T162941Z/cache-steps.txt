@@ -1,0 +1,70 @@
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 DONE 0.6s
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 DONE 0.7s
+#4 [internal] load .dockerignore
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [builder 1/7] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#6 DONE 0.1s
+#7 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#7 DONE 0.1s
+#5 [internal] load build context
+#5 DONE 0.0s
+#8 [runtime 3/4] COPY --from=builder --chown=10001:10001 /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar /app/app.jar
+#8 CACHED
+#9 [runtime 2/4] WORKDIR /app
+#9 CACHED
+#10 [builder 5/7] COPY src ./src
+#10 CACHED
+#11 [builder 3/7] COPY pom.xml pom.xml
+#11 CACHED
+#12 [builder 7/7] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health /tmp/HealthCheck.java
+#12 CACHED
+#13 [builder 2/7] WORKDIR /workspace
+#13 CACHED
+#14 [builder 4/7] RUN mvn -B -DskipTests dependency:go-offline
+#14 CACHED
+#15 [builder 6/7] COPY docker/health/HealthCheck.java /tmp/HealthCheck.java
+#15 CACHED
+#16 [runtime 4/4] COPY --from=builder /health /health
+#16 CACHED
+#17 DONE 0.2s
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.1s
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 DONE 0.7s
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 DONE 0.7s
+#4 [internal] load .dockerignore
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [builder 1/7] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#6 DONE 0.1s
+#7 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#7 DONE 0.1s
+#5 [internal] load build context
+#5 DONE 0.1s
+#8 [builder 2/7] WORKDIR /workspace
+#8 CACHED
+#9 [builder 3/7] COPY pom.xml pom.xml
+#9 CACHED
+#10 [builder 4/7] RUN mvn -B -DskipTests dependency:go-offline
+#10 CACHED
+#11 [builder 5/7] COPY src ./src
+#11 DONE 0.2s
+#12 [builder 6/7] COPY docker/health/HealthCheck.java /tmp/HealthCheck.java
+#12 DONE 0.1s
+#13 [builder 7/7] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health /tmp/HealthCheck.java
+#13 DONE 23.7s
+#14 [runtime 2/4] WORKDIR /app
+#14 CACHED
+#15 [runtime 3/4] COPY --from=builder --chown=10001:10001 /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar /app/app.jar
+#15 DONE 0.4s
+#16 [runtime 4/4] COPY --from=builder /health /health
+#16 DONE 0.1s
+#17 DONE 6.2s

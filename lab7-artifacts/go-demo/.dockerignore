@@ -1,0 +1,12 @@
+logs/
+*.log
+.git
+*.md
+.vscode/
+dist/
+build/
+bin/
+*.exe
+.env
+*.local
+Dockerfile*

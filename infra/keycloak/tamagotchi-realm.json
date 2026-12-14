@@ -120,6 +120,7 @@
         "http://localhost:8088"
       ],
       "defaultClientScopes": [
+        "basic",
         "web-origins",
         "profile",
         "roles",

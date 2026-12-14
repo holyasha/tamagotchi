@@ -1,0 +1,73 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.03kB 0.0s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 DONE 6.5s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 DONE 6.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 231B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#6 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.1s done
+#6 DONE 0.1s
+
+#7 [builder 1/7] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#7 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 50.77kB 0.1s done
+#5 DONE 0.1s
+
+#8 [builder 4/7] RUN mvn -B -DskipTests dependency:go-offline
+#8 CACHED
+
+#9 [builder 7/7] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health /tmp/HealthCheck.java
+#9 CACHED
+
+#10 [runtime 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [builder 3/7] COPY pom.xml pom.xml
+#11 CACHED
+
+#12 [builder 2/7] WORKDIR /workspace
+#12 CACHED
+
+#13 [builder 5/7] COPY src ./src
+#13 CACHED
+
+#14 [builder 6/7] COPY docker/health/HealthCheck.java /tmp/HealthCheck.java
+#14 CACHED
+
+#15 [runtime 3/4] COPY --from=builder --chown=10001:10001 /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar /app/app.jar
+#15 CACHED
+
+#16 [runtime 4/4] COPY --from=builder /health /health
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 exporting manifest sha256:b3f43bf180b0970a2430f994e0b8fe9b2b1ab3e60daad4f42080f0e334f3327b 0.1s done
+#17 exporting config sha256:f9bb8c6b80c8d5f23769f714ee709988bbf1e6ef7ad93158dbbfa77b4640fc8f
+#17 exporting config sha256:f9bb8c6b80c8d5f23769f714ee709988bbf1e6ef7ad93158dbbfa77b4640fc8f 0.0s done
+#17 exporting attestation manifest sha256:eb3a8f4fe9cdd0f1ec6c5c7c241c390d9f13ce52c0c5abb38e917b83b84625b9 0.1s done
+#17 exporting manifest list sha256:cdca0c8a87639a576ec5464ce38514d335eba9f41c85a8902b86815d9b0a0d56
+#17 exporting manifest list sha256:cdca0c8a87639a576ec5464ce38514d335eba9f41c85a8902b86815d9b0a0d56 0.0s done
+#17 naming to docker.io/tamagotchi/pet:cache-lab7 done
+#17 unpacking to docker.io/tamagotchi/pet:cache-lab7 0.0s done
+#17 DONE 0.4s

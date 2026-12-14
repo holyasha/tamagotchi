@@ -1,0 +1,9 @@
+
+pet-service
+user= readOnly=false memory=0 OOMKilled=false
+
+gateway-service
+user= readOnly=false memory=0 OOMKilled=false
+
+recommendation-service
+user= readOnly=false memory=0 OOMKilled=false

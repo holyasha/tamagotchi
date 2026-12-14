@@ -1,0 +1,3 @@
+tamagotchi-lab7-baseline-gateway-service-1 317.5MiB / 3.495GiB 8.87%
+tamagotchi-lab7-baseline-pet-service-1 360.5MiB / 3.495GiB 10.07%
+tamagotchi-lab7-baseline-recommendation-service-1 218.8MiB / 3.495GiB 6.11%

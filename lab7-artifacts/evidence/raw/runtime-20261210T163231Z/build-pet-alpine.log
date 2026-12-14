@@ -1,0 +1,73 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.03kB 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+<3>WSL (19219 - ) ERROR: UtilAcceptVsock:271: accept4 failed 110
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 DONE 15.0s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 DONE 15.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 231B 0.1s done
+#4 DONE 0.2s
+
+#5 [1/4] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#5 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.1s done
+#5 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace
+#6 CACHED
+
+#7 [internal] load build context
+#7 ...
+
+#8 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#8 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.1s done
+#8 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 50.77kB 1.0s done
+#7 DONE 1.1s
+
+#9 [runtime 2/4] WORKDIR /app
+#9 CACHED
+
+#10 [builder 5/7] COPY src ./src
+#10 CACHED
+
+#11 [builder 7/7] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health /tmp/HealthCheck.java
+#11 CACHED
+
+#12 [runtime 3/4] COPY --from=builder --chown=10001:10001 /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar /app/app.jar
+#12 CACHED
+
+#13 [builder 3/7] COPY pom.xml pom.xml
+#13 CACHED
+
+#14 [builder 4/7] RUN mvn -B -DskipTests dependency:go-offline
+#14 CACHED
+
+#15 [builder 6/7] COPY docker/health/HealthCheck.java /tmp/HealthCheck.java
+#15 CACHED
+
+#16 [runtime 4/4] COPY --from=builder /health /health
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 exporting manifest sha256:b3f43bf180b0970a2430f994e0b8fe9b2b1ab3e60daad4f42080f0e334f3327b 0.0s done
+#17 exporting config sha256:f9bb8c6b80c8d5f23769f714ee709988bbf1e6ef7ad93158dbbfa77b4640fc8f 0.0s done
+#17 exporting attestation manifest sha256:21e9d40b4345f0d273b4ade047163587f3857c6f3a6e75ec8ac3110573453b5b
+#17 exporting attestation manifest sha256:21e9d40b4345f0d273b4ade047163587f3857c6f3a6e75ec8ac3110573453b5b 0.1s done
+#17 exporting manifest list sha256:12f6731797382c920f7ca88e2dec1eb59d2a24c76092b8278d0071c426b11691 0.0s done
+#17 naming to docker.io/tamagotchi/pet:runtime-alpine done
+#17 unpacking to docker.io/tamagotchi/pet:runtime-alpine 0.0s done
+#17 DONE 0.3s

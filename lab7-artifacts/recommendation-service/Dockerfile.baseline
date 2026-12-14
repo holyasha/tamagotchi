@@ -1,0 +1,8 @@
+# Baseline: сборка и запуск в одном Maven/JDK-образе.
+FROM maven:3.9.9-eclipse-temurin-21
+WORKDIR /workspace
+COPY . .
+RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health docker-health/HealthCheck.java
+EXPOSE 8083
+HEALTHCHECK --interval=10s --timeout=3s --start-period=60s --retries=5 CMD ["java", "-cp", "/health", "HealthCheck", "http://127.0.0.1:9083/actuator/health/readiness"]
+CMD ["java", "-jar", "target/recommendation-service-0.0.1-SNAPSHOT.jar"]

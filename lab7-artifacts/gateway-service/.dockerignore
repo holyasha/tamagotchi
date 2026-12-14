@@ -1,0 +1,15 @@
+**/target
+**/build
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.log
+runtime-logs
+evidence
+README*
+HELP.md
+.vscode
+.idea
+*.iml

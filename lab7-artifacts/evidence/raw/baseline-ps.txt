@@ -1,0 +1,8 @@
+NAME                                                IMAGE                                COMMAND                  SERVICE                  CREATED              STATUS                        PORTS
+tamagotchi-lab7-baseline-entry-1                    nginx:1.28-alpine                    "nginx -g 'daemon of…"   entry                    About a minute ago   Up About a minute (healthy)   127.0.0.1:18088->18088/tcp
+tamagotchi-lab7-baseline-gateway-service-1          tamagotchi/gateway:baseline          "/usr/local/bin/mvn-…"   gateway-service          About a minute ago   Up 24 seconds (healthy)       8088/tcp
+tamagotchi-lab7-baseline-keycloak-1                 quay.io/keycloak/keycloak:26.3.2     "/opt/keycloak/bin/k…"   keycloak                 About a minute ago   Up About a minute (healthy)   8080/tcp, 8443/tcp, 9000/tcp
+tamagotchi-lab7-baseline-pet-service-1              tamagotchi/pet:baseline              "/usr/local/bin/mvn-…"   pet-service              About a minute ago   Up 46 seconds (healthy)       8080/tcp
+tamagotchi-lab7-baseline-postgres-1                 postgres:17.6-alpine                 "docker-entrypoint.s…"   postgres                 About a minute ago   Up About a minute (healthy)   5432/tcp
+tamagotchi-lab7-baseline-recommendation-service-1   tamagotchi/recommendation:baseline   "/usr/local/bin/mvn-…"   recommendation-service   About a minute ago   Up About a minute (healthy)   8083/tcp
+tamagotchi-lab7-baseline-redis-1                    redis:8.2-alpine                     "docker-entrypoint.s…"   redis                    About a minute ago   Up About a minute (healthy)   6379/tcp

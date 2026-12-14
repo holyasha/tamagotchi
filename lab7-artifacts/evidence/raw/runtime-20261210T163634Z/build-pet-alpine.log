@@ -1,0 +1,29 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.13kB 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/library/eclipse-temurin/manifests/21-jre-alpine": net/http: TLS handshake timeout
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/library/maven/manifests/3.9.9-eclipse-temurin-21": net/http: TLS handshake timeout
+------
+ > [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine:
+------
+------
+ > [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21:
+------
+Dockerfile:12
+--------------------
+  10 |     
+  11 |     # Runtime can be switched for experiment 6: Alpine/JRE, Jammy/JRE, Distroless.
+  12 | >>> FROM ${RUNTIME_IMAGE} AS runtime
+  13 |     ARG APP_UID=10001
+  14 |     WORKDIR /app
+--------------------
+ERROR: failed to build: failed to solve: eclipse-temurin:21-jre-alpine: failed to resolve source metadata for docker.io/library/eclipse-temurin:21-jre-alpine: failed to do request: Head "https://registry-1.docker.io/v2/library/eclipse-temurin/manifests/21-jre-alpine": net/http: TLS handshake timeout

@@ -1,0 +1,65 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.13kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#2 DONE 0.8s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#3 DONE 1.7s
+
+#4 [1/4] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#4 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.1s done
+#4 DONE 0.1s
+
+#5 [2/4] WORKDIR /workspace
+#5 CACHED
+
+#6 [internal] load .dockerignore
+#6 transferring context: 231B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 4.12kB 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#8 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.1s done
+#8 DONE 0.1s
+
+#9 [builder 4/7] RUN mvn -B -DskipTests dependency:go-offline
+#9 CACHED
+
+#10 [builder 5/7] COPY src ./src
+#10 CACHED
+
+#11 [builder 6/7] COPY docker/health/HealthCheck.java /tmp/HealthCheck.java
+#11 CACHED
+
+#12 [runtime 3/4] COPY --from=builder --chown=10001:10001 /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar /app/app.jar
+#12 CACHED
+
+#13 [builder 3/7] COPY pom.xml pom.xml
+#13 CACHED
+
+#14 [builder 7/7] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health /tmp/HealthCheck.java
+#14 CACHED
+
+#15 [runtime 2/4] WORKDIR /app
+#15 CACHED
+
+#16 [runtime 4/4] COPY --from=builder /health /health
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:e5f8b69b3ac341342492647cbd44f5ea65a455f46d3cfad3bd4b0b7b0cd56e79 done
+#17 exporting config sha256:ebe9c2606db9781d884ea20f3438b756c31249357d211e1e1d0f2414d654a4a4 done
+#17 exporting attestation manifest sha256:e276ae8c79140febf55e74209bcc8a1194e68260c75763b2091cc18296c3eab5 0.0s done
+#17 exporting manifest list sha256:d8ebe4c978d54a1af27a3325313493e8fa2f6d8682aee16d7d2949b0d3941d3e 0.0s done
+#17 naming to docker.io/tamagotchi/pet:cache-lab7
+#17 naming to docker.io/tamagotchi/pet:cache-lab7 done
+#17 unpacking to docker.io/tamagotchi/pet:cache-lab7 0.0s done
+#17 DONE 0.2s

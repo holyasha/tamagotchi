@@ -1,0 +1,141 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.alpine
+#1 transferring dockerfile: 1.27kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24-alpine3.20
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 ...
+
+#2 [internal] load metadata for docker.io/library/golang:1.24-alpine3.20
+#2 DONE 14.2s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 14.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 120B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [sdk 1/5] FROM docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#6 resolve docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#6 ...
+
+#7 [v3 1/5] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.1s done
+#7 DONE 0.1s
+
+#6 [sdk 1/5] FROM docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#6 resolve docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe 0.1s done
+#6 DONE 0.3s
+
+#5 [internal] load build context
+#5 transferring context: 81B done
+#5 DONE 0.1s
+
+#7 [v3 1/5] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471 0B / 3.63MB 0.2s
+#7 sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471 1.05MB / 3.63MB 1.4s
+#7 sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471 2.10MB / 3.63MB 2.1s
+#7 sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471 3.15MB / 3.63MB 2.7s
+#7 sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471 3.63MB / 3.63MB 2.8s done
+#7 extracting sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471
+#7 extracting sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471 0.4s done
+#7 DONE 3.4s
+
+#6 [sdk 1/5] FROM docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#6 sha256:4b7f35356a247cc18152ab0dd81696f75d037f7d53ccf7f14d23b8b7213e199f 126B / 126B 0.3s done
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 6.29MB / 78.98MB 3.2s
+#6 sha256:48a1c36948bf6f54191eeec841b0fd71195c6f3ffd97ee4eb2af2e77046a1539 0B / 294.39kB 3.0s
+#6 sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc 0B / 3.63MB 2.7s
+#6 ...
+
+#8 [v3 2/5] RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+#8 DONE 0.8s
+
+#6 [sdk 1/5] FROM docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#6 sha256:48a1c36948bf6f54191eeec841b0fd71195c6f3ffd97ee4eb2af2e77046a1539 294.39kB / 294.39kB 4.3s done
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 10.49MB / 78.98MB 4.7s
+#6 sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc 1.05MB / 3.63MB 5.0s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 14.68MB / 78.98MB 6.2s
+#6 sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc 2.10MB / 3.63MB 6.5s
+#6 sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc 3.15MB / 3.63MB 7.2s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 18.87MB / 78.98MB 7.8s
+#6 sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc 3.63MB / 3.63MB 7.5s done
+#6 extracting sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc
+#6 extracting sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc 0.4s done
+#6 extracting sha256:48a1c36948bf6f54191eeec841b0fd71195c6f3ffd97ee4eb2af2e77046a1539
+#6 extracting sha256:48a1c36948bf6f54191eeec841b0fd71195c6f3ffd97ee4eb2af2e77046a1539 0.5s done
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 23.07MB / 78.98MB 9.0s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 27.26MB / 78.98MB 10.5s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 31.46MB / 78.98MB 11.9s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 35.65MB / 78.98MB 12.9s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 40.89MB / 78.98MB 14.3s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 45.09MB / 78.98MB 15.6s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 49.28MB / 78.98MB 17.3s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 53.48MB / 78.98MB 18.2s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 57.67MB / 78.98MB 19.5s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 61.87MB / 78.98MB 20.9s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 66.06MB / 78.98MB 22.2s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 70.25MB / 78.98MB 23.4s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 74.45MB / 78.98MB 24.6s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 78.98MB / 78.98MB 25.8s
+#6 sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 78.98MB / 78.98MB 25.8s done
+#6 extracting sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642
+#6 extracting sha256:92b00dc8dfbaa6cd7e39d09d4f1c726259b4d9a29c697192955da032f472d642 9.9s done
+#6 DONE 36.1s
+
+#6 [sdk 1/5] FROM docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#6 extracting sha256:4b7f35356a247cc18152ab0dd81696f75d037f7d53ccf7f14d23b8b7213e199f 0.0s done
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.0s done
+#6 DONE 36.2s
+
+#9 [sdk 2/5] WORKDIR /app
+#9 DONE 0.3s
+
+#10 [sdk 3/5] COPY go.mod go.sum ./
+#10 DONE 0.1s
+
+#11 [sdk 4/5] RUN go mod download
+#11 DONE 45.5s
+
+#12 [sdk 5/5] COPY main.go ./
+#12 DONE 0.4s
+
+#13 [builder 1/2] RUN addgroup -S appgroup && adduser -S appuser -G appgroup     && apk add --no-cache ca-certificates tzdata
+#13 1.500 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+#13 4.109 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/community/x86_64/APKINDEX.tar.gz
+#13 20.67 (1/1) Installing tzdata (2026b-r0)
+#13 21.95 OK: 10 MiB in 16 packages
+#13 DONE 22.2s
+
+#14 [builder 2/2] RUN CGO_ENABLED=0 GOMAXPROCS=2 go build -ldflags="-s -w" -o /server
+#14 DONE 68.4s
+
+#15 [v3 3/5] COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#15 DONE 0.1s
+
+#16 [v3 4/5] COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
+#16 DONE 0.3s
+
+#17 [v3 5/5] COPY --from=builder --chown=appuser:appgroup --chmod=755 /server /server
+#17 DONE 0.2s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 1.2s done
+#18 exporting manifest sha256:422f010b7f1d248f5787db0c2b51822894efc063fec6771dad04390286e66cec 0.0s done
+#18 exporting config sha256:24ee1f04961718737e49811158b2ba1996673aab17037ae8e81cb3e97f1ca78c 0.0s done
+#18 exporting attestation manifest sha256:1278c21b3812ab9e90ab0bb8c5e1e0f61523ef9ee67727b95576a53050e8586a 0.0s done
+#18 exporting manifest list sha256:0203057b73f651929388a0ab2e89459b85645c55f6c52ad250e56df0abb72469
+#18 exporting manifest list sha256:0203057b73f651929388a0ab2e89459b85645c55f6c52ad250e56df0abb72469 0.0s done
+#18 naming to docker.io/library/go-service:v3 done
+#18 unpacking to docker.io/library/go-service:v3
+#18 unpacking to docker.io/library/go-service:v3 0.6s done
+#18 DONE 2.0s

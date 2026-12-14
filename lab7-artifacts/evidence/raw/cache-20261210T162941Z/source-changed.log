@@ -1,0 +1,112 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.03kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#2 DONE 0.7s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 231B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [builder 1/7] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#6 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.1s done
+#6 DONE 0.1s
+
+#7 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#7 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#7 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 4.68kB 0.0s done
+#5 DONE 0.1s
+
+#8 [builder 2/7] WORKDIR /workspace
+#8 CACHED
+
+#9 [builder 3/7] COPY pom.xml pom.xml
+#9 CACHED
+
+#10 [builder 4/7] RUN mvn -B -DskipTests dependency:go-offline
+#10 CACHED
+
+#11 [builder 5/7] COPY src ./src
+#11 DONE 0.2s
+
+#12 [builder 6/7] COPY docker/health/HealthCheck.java /tmp/HealthCheck.java
+#12 DONE 0.1s
+
+#13 [builder 7/7] RUN mvn -B -DskipTests package && mkdir -p /health && javac -d /health /tmp/HealthCheck.java
+#13 7.341 [INFO] Scanning for projects...
+#13 8.220 [INFO] 
+#13 8.220 [INFO] -----------------------< com.example:tamagotchi >-----------------------
+#13 8.221 [INFO] Building tamagotchi 0.0.1-SNAPSHOT
+#13 8.221 [INFO]   from pom.xml
+#13 8.221 [INFO] --------------------------------[ jar ]---------------------------------
+#13 10.95 [INFO] 
+#13 10.95 [INFO] --- resources:3.3.1:resources (default-resources) @ tamagotchi ---
+#13 11.38 [INFO] Copying 2 resources from src/main/resources to target/classes
+#13 11.44 [INFO] Copying 2 resources from src/main/resources to target/classes
+#13 11.46 [INFO] 
+#13 11.46 [INFO] --- compiler:3.14.1:compile (default-compile) @ tamagotchi ---
+#13 11.94 [INFO] Recompiling the module because of changed source code.
+#13 11.98 [INFO] Compiling 27 source files with javac [debug parameters release 21] to target/classes
+#13 15.84 [INFO] /workspace/src/main/java/com/example/tamagotchi/service/IdempotentPetActionService.java: /workspace/src/main/java/com/example/tamagotchi/service/IdempotentPetActionService.java uses or overrides a deprecated API.
+#13 15.84 [INFO] /workspace/src/main/java/com/example/tamagotchi/service/IdempotentPetActionService.java: Recompile with -Xlint:deprecation for details.
+#13 15.84 [INFO] 
+#13 15.84 [INFO] --- resources:3.3.1:testResources (default-testResources) @ tamagotchi ---
+#13 15.86 [INFO] skip non existing resourceDirectory /workspace/src/test/resources
+#13 15.86 [INFO] 
+#13 15.86 [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ tamagotchi ---
+#13 15.90 [INFO] Recompiling the module because of changed dependency.
+#13 15.91 [INFO] Compiling 4 source files with javac [debug parameters release 21] to target/test-classes
+#13 17.95 [INFO] 
+#13 17.95 [INFO] --- surefire:3.5.6:test (default-test) @ tamagotchi ---
+#13 18.40 [INFO] Tests are skipped.
+#13 18.40 [INFO] 
+#13 18.40 [INFO] --- jar:3.4.2:jar (default-jar) @ tamagotchi ---
+#13 19.20 [INFO] Building jar: /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar
+#13 19.35 [INFO] 
+#13 19.35 [INFO] --- spring-boot:4.0.9:repackage (repackage) @ tamagotchi ---
+#13 22.05 [INFO] Replacing main artifact /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+#13 22.05 [INFO] The original artifact has been renamed to /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar.original
+#13 22.05 [INFO] ------------------------------------------------------------------------
+#13 22.05 [INFO] BUILD SUCCESS
+#13 22.05 [INFO] ------------------------------------------------------------------------
+#13 22.05 [INFO] Total time:  14.776 s
+#13 22.05 [INFO] Finished at: 2026-12-10T16:30:22Z
+#13 22.05 [INFO] ------------------------------------------------------------------------
+#13 23.52 Note: /tmp/HealthCheck.java uses or overrides a deprecated API.
+#13 23.52 Note: Recompile with -Xlint:deprecation for details.
+#13 DONE 23.7s
+
+#14 [runtime 2/4] WORKDIR /app
+#14 CACHED
+
+#15 [runtime 3/4] COPY --from=builder --chown=10001:10001 /workspace/target/tamagotchi-0.0.1-SNAPSHOT.jar /app/app.jar
+#15 DONE 0.4s
+
+#16 [runtime 4/4] COPY --from=builder /health /health
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 5.2s done
+#17 exporting manifest sha256:a40c8cf2c296ab10fe5e8a601af77350fbd107df82f7493bd0a33d97d95c5e1d 0.0s done
+#17 exporting config sha256:d49c1e0a4c8c96ca89424fe84e87fe94341b2e1a7a4cca53e0b71ee36f7411ea 0.0s done
+#17 exporting attestation manifest sha256:5700f551dc624f7c472dfff25ef12ec0a33dde74ef2c66335c654e7936cb6477 0.0s done
+#17 exporting manifest list sha256:bb1c3611aac8e8bf7cc00e81ca2327b641e967e2591b8b144e3a62969da86351
+#17 exporting manifest list sha256:bb1c3611aac8e8bf7cc00e81ca2327b641e967e2591b8b144e3a62969da86351 0.0s done
+#17 naming to docker.io/tamagotchi/pet:cache-lab7 done
+#17 unpacking to docker.io/tamagotchi/pet:cache-lab7
+#17 unpacking to docker.io/tamagotchi/pet:cache-lab7 0.7s done
+#17 DONE 6.2s
